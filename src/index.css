@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Core brand & semantic palette */
+  --color-navy: #172554;
+  --color-ink: #0f172a;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748b;
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+
+  --color-brand-blue: #2563eb;
+  --color-brand-blue-dark: #1d4ed8;
+  --color-brand-purple: #7c3aed;
+  --color-brand-teal: #0d9488;
+  --color-brand-cyan: #06b6d4;
+  --color-brand-coral: #f97316;
+  --color-brand-pink: #ec4899;
+  --color-brand-green: #16a34a;
+  --color-brand-yellow: #eab308;
+
+  --color-positive: #16a34a;
+  --color-warning: #ea580c;
+  --color-critical: #dc2626;
+  --color-border: #e2e8f0;
+  --color-border-subtle: #f1f5f9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: #ddd6fe;
+    color: #172554;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary elevated surface */
+.fs-surface {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(23, 37, 84, 0.04), 0 4px 14px rgba(23, 37, 84, 0.025);
+}
+
+/* Subtle interactive elevation for colourful cards */
+.fs-card-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fs-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(23, 37, 84, 0.08), 0 2px 6px rgba(23, 37, 84, 0.04);
+}
+
+/* Hero rich blue-to-purple gradient with subtle cyan & pink ambient highlights */
+.fs-hero-bg {
+  background:
+    radial-gradient(62% 75% at 88% 12%, rgba(6, 182, 212, 0.28) 0%, rgba(6, 182, 212, 0) 68%),
+    radial-gradient(50% 65% at 10% 92%, rgba(236, 72, 153, 0.20) 0%, rgba(236, 72, 153, 0) 65%),
+    radial-gradient(55% 60% at 52% 45%, rgba(124, 58, 237, 0.35) 0%, rgba(124, 58, 237, 0) 70%),
+    linear-gradient(132deg, #172554 0%, #1e3a8a 42%, #4c1d95 82%, #5b21b6 100%);
+}
+
+/* Subtle geometric grid line overlay for the hero */
+.fs-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Brand gradient utility for primary actions & accents */
+.fs-brand-gradient {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+}
+.fs-brand-gradient:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%);
+}
+
+/* Hide scrollbars on native horizontal swipe strips on mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes fs-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fs-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fs-fade {
+  animation: fs-fade-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fs-toast {
+  animation: fs-toast-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

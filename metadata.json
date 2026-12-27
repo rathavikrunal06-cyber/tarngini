@@ -1,0 +1,6 @@
+{
+  "name": "FileSure — Company Story",
+  "description": "Turn raw Indian company MCA filings into a clear, interactive financial story with automated anomaly detection, data-quality transparency, and original JSON export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
